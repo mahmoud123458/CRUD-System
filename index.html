@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFolio Bootstrap Template Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+
+
+  <section>
+    <div class="container bg-info p-4 rounded-4 my-3">
+
+      <h1 class="text-center">CRUD SYSTEM</h1>
+
+      <div id="productForm">
+
+
+        <div class="form-floating mb-3">
+          <input oninput="validationInputs(this,'msgName')" type="text" class="form-control" id="productName" placeholder=" ">
+          <label for="productName">Product Name</label>
+          <p id="msgName" class="alert alert-danger d-none">
+            It must start with a letter , be 3 to 20 characters long , and can only contain letters , numbers or underscores.
+          </p>
+        </div>
+
+
+
+        <div class="form-floating mb-3">
+          <input oninput="validationInputs(this,'msgPrice')" type="number" class="form-control" id="productPrice" placeholder=" ">
+          <label for="productPrice">Product Price</label>
+
+          <p id="msgPrice" class="alert alert-danger d-none">
+            Price must contain only numbers, with up to 10 digits before the decimal point and up to 2 digits after it (e.g., 100 or
+            99.99).
+          </p>
+        </div>
+
+
+
+        <div class="form-floating mb-3">
+          <input oninput="validationInputs(this,'msgCategory')" list="list" type="text" class="form-control" id="productCategory" placeholder=" ">
+          <label for="productCategory">Product Category</label>
+
+          <datalist id="list">
+            <option value="Tv" />
+            <option value="Mobile" />
+            <option value="Screens" />
+            <option value="Electronic" />
+          </datalist>
+
+          <p id="msgCategory" class="alert alert-danger d-none">
+            Invalid category. Please choose a category from the provided list only.
+          </p>
+        </div>
+
+
+        <div class="form-floating mb-3">
+          <textarea oninput="validationInputs(this,'msgDescription')" style="height:100px;" class="form-control" id="productDescription"
+            placeholder=" "></textarea>
+          <label for="productDescription">Product Description</label>
+
+          <p id="msgDescription" class="alert alert-danger d-none">
+            Description must not be empty and should contain meaningful product details.
+          </p>
+        </div>
+
+
+
+        <div class="form-floating mb-3">
+          <input onchange="previewImg(this);validationInputs(this,'msgImage')" type="file" class="form-control" id="productImage" placeholder=" ">
+          <label for="productImage">Product Image</label>
+          <img id="previewImage" class="" width="150">
+
+          <p id="msgImage" class="alert alert-danger d-none">
+            Product image is required.
+          </p>
+        </div>
+
+
+        <button onclick="addProduct()" id="btnAdd" class="btn btn-primary btn-sm">Add Product</button>
+        <button onclick="updateProduct()" id="btnUpdate" class="btn btn-warning btn-sm d-none">Update Product</button>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <section>
+    <div class="container-fluid">
+
+
+      <input oninput="displayProduct()" id="searchInput" type="search" class="form-control w-50 mx-auto my-4" placeholder="Search By Name.....">
+
+      <div class="row" id="rowData">
+
+
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+  <!-- <button onclick="login()" class="btn btn-primary">login</button> -->
+
+  <!-- <div id="year"></div> -->
+
+  <!-- <select id="demo">
+</select> -->
+
+
+
+  <!-- 
+  <div class="container-fluid">
+    <div class="item1">
+      <h3>item1</h3>
+    </div>
+    <div class="item2">
+      <h3>item2</h3>
+    </div>
+    <div class="item3">
+      <h3>item3</h3>
+    </div>
+    <div class="item4">
+      <h3>item4</h3>
+    </div>
+  </div> -->
+
+  <!-- <section class="gallery">
+        
+        <div class="container">
+
+      <div class="img1"><img src="images/tomatos.jpg" class="w-100" alt="tomatos"></div>
+      <div class="img2"><img src="images/cashow.jpg" class="w-100" alt="tomatos"></div>
+      <div class="img3"><img src="images/lettuce.jpg" class="w-100" alt="tomatos"></div>
+      <div class="img4"><img src="images/salad.jpg" class="w-100" alt="tomatos"></div>
+      <div class="img5"><img src="images/lemon.jpg" class="w-100" alt="tomatos"></div>
+      <div class="img6"><img src="images/food.jpg" class="w-100" alt="tomatos"></div>
+    </div>
+   
+    </section> -->
+
+
+
+  <!--<button class="btn btn-info">mahmoud</button>-->
+
+  <!-- <main>
+  
+<section class="testmonial ">
+
+  <div class="container">
+
+    
+    <div id="testmonial-slider" class="carousel slide  w-75 mx-auto">
+      
+
+      <div class="carousel-inner">
+
+        <div class="carousel-item active text-center">
+
+          <div><img src="images/alexandru-stavrica-170390-800x760.jpg" class="chef-img" alt=""></div>
+
+            <div class="chef border shadow">
+
+
+              <div class="caption">
+                <h3 class="h5">Eyad Nealon</h3>
+                <h4 class="h6">Senior chef</h4>
+                <p class="lead">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Earum consequatur explicabo error quisquam illum omnis aliquid exercitationem est esse blanditiis reiciendis reprehenderit architecto perferendis vel, ex impedit qui tempore neque!</p>
+              </div>
+            </div>
+        </div>
+        
+        <div class="carousel-item text-center">
+          <div><img src="images/ben-garratt-134774-600x500.jpg" class="chef-img" alt=""></div>
+          <div class="chef border border-2 shadow">
+            <div class="caption">
+              <h3 class="h5">Eyad Nealon</h3>
+              <h4 class="h6">Senior chef</h4>
+              <p class="lead">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Earum consequatur explicabo error quisquam illum omnis aliquid exercitationem est esse blanditiis reiciendis reprehenderit architecto perferendis vel, ex impedit qui tempore neque!</p>
+            </div>
+          </div>
+      </div>
+
+      <div class="carousel-item text-center">
+
+        <div><img src="images/drew-coffman-1872.jpg" class="chef-img" alt=""></div>
+
+        <div class="chef border border-2 shadow">
+
+
+          <div class="caption">
+            <h3 class="h5">Eyad Nealon</h3>
+            <h4 class="h6">Senior chef</h4>
+            <p class="lead">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Earum consequatur explicabo error quisquam illum omnis aliquid exercitationem est esse blanditiis reiciendis reprehenderit architecto perferendis vel, ex impedit qui tempore neque!</p>
+          </div>
+        </div>
+    </div>
+        
+      </div>
+
+      <div class="carousel-indicators position-static">
+        <button type="button" data-bs-target="#testmonial-slider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1">
+          <img src="images/alexandru-stavrica-170390-800x760.jpg"  alt="">
+        </button>
+        <button type="button" data-bs-target="#testmonial-slider" data-bs-slide-to="1"  aria-current="true" aria-label="Slide 2">
+          <img src="images/ben-garratt-134774-600x500.jpg"  alt="">
+        </button>
+        <button type="button" data-bs-target="#testmonial-slider" data-bs-slide-to="2"  aria-current="true" aria-label="Slide 3">
+          <img src="images/drew-coffman-1872.jpg"  alt="">
+        </button>
+      
+      </div>
+
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<section class="items my-5">
+
+<div class="container">
+
+
+
+
+
+
+
+  <div class="main-title text-center">
+    <h2>Most course</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et, assumenda. Magnam numquam est quos. Quidem!</p>
+  </div>
+
+
+  <ul class="nav nav-pills mb-3 bg-info rounded-3 bg-opacity-75 py-3 justify-content-center" id="pills-tab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-design" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Web Design</button>
+    </li>
+  
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-development" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Development</button>
+    </li>
+  
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-graphic" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Graphic Design</button>
+    </li>
+  
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-marketing" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Marketing</button>
+    </li>
+   
+  </ul>
+  
+  <div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade show active" id="pills-design" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+      
+      <div class=" gy-4 row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+   
+   
+        <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    
+    
+    
+      </div>
+    
+    </div>
+   
+    <div class="tab-pane fade" id="pills-development" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+      <div class=" gy-4 row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+   
+   
+        <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+ 
+    
+    
+    
+    
+    
+      </div>
+
+    </div>
+   
+    <div class="tab-pane fade" id="pills-graphic" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+      
+      <div class=" gy-4 row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+   
+   
+        <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+ 
+  
+   
+   
+    
+    
+    
+      </div>
+
+    </div>
+   
+    <div class="tab-pane fade" id="pills-marketing" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+      <div class=" gy-4 row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+   
+   
+        <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+    <div class="card">
+    
+      <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+     
+      <div class="card-body">
+    
+        <div class="d-flex justify-content-between align-items-center">
+        <span class="badge bg-info">All level</span>
+        <i class="fa-solid text-danger fa-heart"></i>
+        </div>
+    
+        <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+        <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+    
+    
+        <div class="rating-avg d-flex align-items-center">
+    
+        
+        <div class="text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half"></i>
+        </div>
+        <span>4.5/5.0</span>
+    
+    </div>
+    
+    
+      </div>
+    
+      <div class="card-footer d-flex justify-content-between align-items-center">
+      
+        <div>
+        <i class="fa-regular fa-clock text-danger"></i>
+        <span>12h 56m</span>
+      </div>
+    
+      <div>
+        <i class="fa-solid fa-table text-info"></i>
+        <span>15 lecture</span>
+      </div>
+      
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+      
+    
+    </div>
+    
+    <div class="col">
+      <div class="card">
+      
+        <img src="images/alexandru-stavrica-170390-800x760.jpg" class="card-img-top" alt="...">
+       
+        <div class="card-body">
+      
+          <div class="d-flex justify-content-between align-items-center">
+          <span class="badge bg-info">All level</span>
+          <i class="fa-solid text-danger fa-heart"></i>
+          </div>
+      
+          <h3 class="h5 my-3">Sketch from A to Z:for app designer</h3>
+          <p class="text-muted">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</p>
+      
+      
+          <div class="rating-avg d-flex align-items-center">
+      
+          
+          <div class="text-warning">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half"></i>
+          </div>
+          <span>4.5/5.0</span>
+      
+      </div>
+      
+      
+        </div>
+      
+        <div class="card-footer d-flex justify-content-between align-items-center">
+        
+          <div>
+          <i class="fa-regular fa-clock text-danger"></i>
+          <span>12h 56m</span>
+        </div>
+      
+        <div>
+          <i class="fa-solid fa-table text-info"></i>
+          <span>15 lecture</span>
+        </div>
+        
+      
+      </div>
+      
+      
+      
+      </div>
+      
+      
+      
+        
+      
+      </div>
+      
+   
+    
+     
+     
+      
+      
+      
+        </div>
+  
+   
+   
+    
+    
+    
+      </div>
+
+    </div>
+    
+  </div>
+  
+
+  
+
+
+  
+</div>
+
+</section>
+
+</main>
+
+
+
+<footer></footer>
+
+ -->
+
+
+
+
+  <!-- <script src="js/bootstrap.bundle.min.js"></script> -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
