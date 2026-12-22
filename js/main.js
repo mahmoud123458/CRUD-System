@@ -138,21 +138,45 @@ function displayProduct() {
 }
 
 
+function escapeHtml(value) {
+    return String(value === undefined || value === null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function createCols(i) {
 
-    var regex = new RegExp(searchInput.value, 'gi')
+    var product = productlist[i];
+    var term = searchInput.value.trim();
+    var safeName = escapeHtml(product.name);
+    var highlightedName = safeName;
+
+    if (term) {
+        highlightedName = safeName.replace(
+            new RegExp(escapeRegExp(term), 'gi'),
+            (match) => `<span class="bg-info">${match}</span>`
+        );
+    }
+
     return `
     <div class="col-md-3 my-2">
 
           <div class="card h-100">
-            <img height="270px" class="card-img-top" src="${productlist[i].image}" alt="${productlist[i].name}">
+            <img height="270px" class="card-img-top" src="${escapeHtml(product.image)}" alt="${safeName}">
             <div class="card-body text-center">
 
               <span class="badge bg-info">ID: ${i + 1}</span>
-              <h3 class="card-title">  ${productlist[i].name.replace(regex, (match) => `<span class="bg-info">${match}</span>`)} </h3>
-              <p class="card-text"> ${productlist[i].price}</p>
-              <p class="card-text"> ${productlist[i].category}</p>
-              <p class="card-text"> ${productlist[i].description}</p>
+              <h3 class="card-title">  ${highlightedName} </h3>
+              <p class="card-text"> ${escapeHtml(product.price)}</p>
+              <p class="card-text"> ${escapeHtml(product.category)}</p>
+              <p class="card-text"> ${escapeHtml(product.description)}</p>
             </div>
 
             <div class="card-footer text-center"> 
